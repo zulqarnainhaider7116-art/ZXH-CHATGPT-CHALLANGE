@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Submit a contact request and retrieve it as owner",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "contact validation",
+      "message persistence",
+      "owner inbox"
+    ],
+    "description": "Verifies a visitor can submit a valid contact message and the owner can retrieve it.",
+    "steps": [
+      "Open Contact",
+      "Enter valid name, email, subject and a message of at least ten characters",
+      "Submit",
+      "Open Admin and sign in as app owner",
+      "Open Messages"
+    ],
+    "expected": "The visitor sees a success state and the message appears in the owner inbox."
+  },
+  {
+    "name": "Search and filter projects and tools on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "responsive navigation",
+      "project filtering",
+      "project search",
+      "tool filtering",
+      "tool search",
+      "empty state"
+    ],
+    "description": "Verifies directory search and category filters on a narrow viewport.",
+    "steps": [
+      "Open Projects",
+      "Select Security",
+      "Search Scam",
+      "Open Tools",
+      "Select Audio",
+      "Search Music"
+    ],
+    "expected": "Matching items appear and page content does not overflow horizontally."
+  },
+  {
+    "name": "Ask the AI assistant and handle service failure",
+    "viewport": "desktop",
+    "covers": [
+      "AI generation",
+      "assistant response",
+      "AI failure feedback"
+    ],
+    "description": "Verifies visitor questions receive an AI answer or a clear retry message.",
+    "steps": [
+      "Open Ask ZXH AI",
+      "Ask which projects belong to the ZXH ecosystem",
+      "Wait for the response"
+    ],
+    "expected": "A relevant response or clear unavailable message is displayed."
+  },
+  {
+    "name": "Deny anonymous admin access and publish a project as owner",
+    "viewport": "desktop",
+    "covers": [
+      "secure authentication",
+      "anonymous admin denial",
+      "owner role enforcement",
+      "project creation",
+      "directory persistence"
+    ],
+    "description": "Verifies admin APIs are protected and the owner can publish a project.",
+    "steps": [
+      "Open Admin while signed out",
+      "Verify sign-in is required",
+      "Call admin projects endpoint without a session",
+      "Sign in with AppDeploy app-owner account",
+      "Create a project",
+      "Refresh Projects"
+    ],
+    "expected": "Anonymous access is denied and the owner's project appears after refresh."
+  },
+  {
+    "name": "Navigate brand sections with reduced motion enabled",
+    "viewport": "mobile",
+    "covers": [
+      "homepage",
+      "3D presentation",
+      "mobile layout",
+      "navigation",
+      "reduced motion"
+    ],
+    "description": "Verifies core brand sections and motion preferences on mobile.",
+    "steps": [
+      "Load homepage",
+      "Navigate About, Projects, Tools and Contact",
+      "Enable reduced motion and reload"
+    ],
+    "expected": "Sections remain reachable without horizontal overflow and motion is reduced."
+  }
+]
